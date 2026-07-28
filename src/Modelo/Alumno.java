@@ -1,6 +1,9 @@
 package Modelo;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class Alumno {
     private int id;
@@ -88,6 +91,104 @@ public class Alumno {
 
     /* METODOS */
 
+
+
+    /* METODOS SQL */
+
     //1. Crear Alumno
+
+    public static int saveAlumno(String matricula, String nombre, String apellidos, int edad, char sexo, String correo) throws Exception {
+        try(Connection con = Conexion.getConexion();
+            PreparedStatement pstmt = con.prepareStatement("insert into Alumno(matricula, nombre, apellidos, edad, sexo, correo) values(?, ?, ?, ?, ?, ?)");)
+        {
+            pstmt.setString(1, matricula);
+            pstmt.setString(2, nombre);
+            pstmt.setString(3, apellidos);
+            pstmt.setInt(4, edad);
+            pstmt.setString(5, String.valueOf(sexo)); // Convertimos el char a String con el .ValueOf
+            pstmt.setString(6, correo);
+
+            return pstmt.executeUpdate();
+        }
+    }
+
+    /*
+    Este funciona igual que el anterior pero envez de recibir todos lo datos como parametros
+    Recibe directame el alumno con todos los datos guardados
+
+       public static int crearAlumno(Alumno alumno) throws Exception {
+
+    String sql = "INSERT INTO Alumno (matricula, nombre, apellidos, edad, sexo, correo) VALUES (?, ?, ?, ?, ?, ?)";
+
+    try (Connection con = Conexion.getConexion();
+         PreparedStatement pstmt = con.prepareStatement(sql))
+        {
+            pstmt.setString(1, alumno.getMatricula());
+            pstmt.setString(2, alumno.getNombre());
+            pstmt.setString(3, alumno.getApellidos());
+            pstmt.setInt(4, alumno.getEdad());
+            pstmt.setString(5, String.valueOf(alumno.getSexo()));
+            pstmt.setString(6, alumno.getCorreo());
+
+            return pstmt.executeUpdate();
+        }
+    }
+
+    En la clase donde tienes tu menú, pedirías los datos con el Scanner,
+    crearías un objeto Alumno con esos datos, y luego simplemente llamarías a:
+    int resultado = Alumno.crearAlumno(miNuevoAlumno);
+     */
+
+    //2. Mostrar los alumnos de la base de datos
+
+    public static void mostrarAlumnos() throws Exception {
+        String sql = "SELECT id_alumno, matricula, nombre, apellidos, edad, sexo, correo FROM Alumno";
+
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement pstmt = con.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery())
+        {
+            System.out.println("================ LISTA DE ALUMNOS ================");
+
+            while (rs.next()) {
+                int id = rs.getInt("id_alumno");
+                String matricula = rs.getString("matricula");
+                String nombre = rs.getString("nombre");
+                String apellidos = rs.getString("apellidos");
+                int edad = rs.getInt("edad");
+                String sexo = rs.getString("sexo"); // Lo leemos como String
+                String correo = rs.getString("correo");
+
+                //%-4d	Imprime un número entero (d) ocupando 4 espacios, alineado a la izquierda.
+                //%-10s	Imprime un texto (s) ocupando 10 espacios, alineado a la izquierda.
+
+                System.out.printf("ID: %-4d | Matrícula: %-10s | Nombre: %-15s | Apellidos: %-15s | Edad: %-3d | Sexo: %-2s | Correo: %s%n",
+                        id, matricula, nombre, apellidos, edad, sexo, correo);
+            }
+            System.out.println("==================================================");
+        }
+    }
+
+    /*
+    Esta forma extrae directamente a los alumnos y los mete a un array en dicho array nosotros le indicamos como imprimirse
+    Esto se hace por si queremos hacer la impresion en un metodo aparte
+
+     public static List<Alumno> obtenerTodosLosAlumnos() throws Exception {
+    List<Alumno> lista = new ArrayList<>();
+    while (rs.next()) {
+        Alumno a = new Alumno();
+        a.setId(rs.getInt("id_alumno"));
+        a.setNombre(rs.getString("nombre"));
+        a.setApellidos(rs.getString("apellidos"));
+        a.setEdad(rs.getInt("edad"));
+        a.setSexo(rs.getString("sexo"));
+        a.setCorreo(rs.getString("correo"));
+        lista.add(a);
+    }
+    return lista;
+}
+     */
+
+    //3.
 
 }

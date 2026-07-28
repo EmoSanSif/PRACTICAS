@@ -1,12 +1,87 @@
+import Modelo.Alumno;
 import Modelo.Conexion;
 import java.sql.Connection;
 
 void main() {
+    Scanner teclado = new Scanner(System.in);
+    boolean continuar = true;
+    int opcion = 0;
 
-    try(Connection con = Conexion.getConexion()){
-        System.out.println("Conectado exitosamente");
-    }
-    catch (Exception e) {
-        System.out.println("conexion fallida " + e.getMessage());
-    }
+    System.out.println("Bienvenido al programa de la base de datos Alumnos");
+    do{
+        try{
+            System.out.println("Escoga una opcion: ");
+            System.out.println("1) Agregar Alumno\n2) Mostrar todos los Alumnos\n3) Modificar datos de un alumno\n4) Eliminar alumno\n5) Mostrar cantidad de alumnos hombre y mujer\n6) Salir");
+            opcion = teclado.nextInt();
+        }
+        catch(Exception e){
+            teclado.nextLine();
+            System.out.println("Ingrese un numero porfavor");
+            opcion = 0;
+        }
+        switch(opcion){
+
+            // Agregar alumnos a la base de datos
+            case 1:
+                try{
+                    System.out.println("Ingrese la matricula del alumno: ");
+                    String matricula = teclado.next();
+                    System.out.println("Ingrese el nombre del alumno: ");
+                    String nombre = teclado.next();
+                    System.out.println("Ingrese el apellido del alumno: ");
+                    String apellidos = teclado.next();
+                    System.out.println("Ingrese la edad del alumno: ");
+                    int edad = teclado.nextInt();
+                    System.out.println("Ingrese el sexo del alumno: ");
+                    char sexo = teclado.next().charAt(0);
+                    System.out.println("Ingrese el correo del alumno: ");
+                    String correo = teclado.next();
+
+                    Alumno.saveAlumno(matricula,nombre,apellidos,edad,sexo,correo);
+                    System.out.println("Alumno agregado correctamente");
+                }
+                catch(Exception e){
+                    System.out.println("Ingrese todo correctamente" + e.getMessage());
+                }
+
+            break;
+
+            // Mostrar todos los alumnos de la base de datos
+            case 2:
+                try {
+                    Alumno.mostrarAlumnos();
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+
+            break;
+
+            // Modificar datos de un alumno de la base de datos por su matricula
+            // Escoge una matricula y a ese alumno escogido se le cambian todos los datos
+            case 3:
+
+            break;
+
+            // Eliminar a un alumno de la base de datos
+            case 4:
+
+            break;
+
+            // Mostrar cuantos alumnos que sean hombres y mujeres
+            case 5:
+
+            break;
+
+            // Salir
+            case 6:
+                System.out.println("Saliendo... Gracias!!");
+                continuar = false;
+            break;
+            default:
+                System.out.println("Opcion ingresada incorrectamente");
+            break;
+        }
+
+    }while (continuar);
+
 }
