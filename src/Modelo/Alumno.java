@@ -162,7 +162,7 @@ public class Alumno {
                 //%-4d	Imprime un número entero (d) ocupando 4 espacios, alineado a la izquierda.
                 //%-10s	Imprime un texto (s) ocupando 10 espacios, alineado a la izquierda.
 
-                System.out.printf("ID: %-4d | Matrícula: %-10s | Nombre: %-15s | Apellidos: %-15s | Edad: %-3d | Sexo: %-2s | Correo: %s%n",
+                System.out.printf("ID: %-4d | Matrícula: %-10s | Nombre: %-15s | Apellido: %-15s | Edad: %-3d | Sexo: %-2s | Correo: %s%n",
                         id, matricula, nombre, apellidos, edad, sexo, correo);
             }
             System.out.println("==================================================");
@@ -189,6 +189,52 @@ public class Alumno {
 }
      */
 
-    //3.
+    //3. Actualizar un alumno por su matricula
+
+    public static void mostrarMatriculas() throws Exception {
+        String sql  = "SELECT id_alumno, matricula, nombre, apellidos FROM Alumno";
+
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement pstmt = con.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery())
+        {
+            System.out.println("================ LISTA DE MATRICULAS Y SUS ALUMNOS ================");
+
+            while (rs.next()) {
+                int id = rs.getInt("id_alumno");
+                String matricula = rs.getString("matricula");
+                String nombre = rs.getString("nombre");
+                String apellidos = rs.getString("apellidos");
+
+                //%-4d	Imprime un número entero (d) ocupando 4 espacios, alineado a la izquierda.
+                //%-10s	Imprime un texto (s) ocupando 10 espacios, alineado a la izquierda.
+
+                System.out.printf("ID: %-4d | Matrícula: %-10s | Nombre: %-15s | Apellido: %-15s %n",
+                        id, matricula, nombre, apellidos);
+            }
+            System.out.println("==================================================");
+        }
+    }
+
+    public static int actualizarByMatricula(String matricula, String nuevoNombre, String nuevosApellidos, int nuevaEdad, char nuevoSexo, String nuevoCorreo) throws Exception {
+        String sql = "UPDATE Alumno SET nombre = ?, apellidos = ?, edad = ?, sexo = ?, correo = ? WHERE matricula = ?";
+
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, nuevoNombre);
+            pstmt.setString(2, nuevosApellidos);
+            pstmt.setInt(3, nuevaEdad);
+            pstmt.setString(4, String.valueOf(nuevoSexo));
+            pstmt.setString(5, nuevoCorreo);
+
+            pstmt.setString(6, matricula); // El where val ultimo porque en la sentencia esta al ultimo
+
+            return pstmt.executeUpdate();
+        }
+    }
+
+    //4. Eliminar un alumno de la base de datos
+
 
 }

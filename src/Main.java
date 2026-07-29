@@ -32,8 +32,9 @@ void main() {
                     String apellidos = teclado.next();
                     System.out.println("Ingrese la edad del alumno: ");
                     int edad = teclado.nextInt();
-                    System.out.println("Ingrese el sexo del alumno: ");
+                    System.out.println("Ingrese el sexo del alumno (M/F): ");
                     char sexo = teclado.next().charAt(0);
+                    teclado.nextLine();
                     System.out.println("Ingrese el correo del alumno: ");
                     String correo = teclado.next();
 
@@ -50,7 +51,8 @@ void main() {
             case 2:
                 try {
                     Alumno.mostrarAlumnos();
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     throw new RuntimeException(e);
                 }
 
@@ -59,6 +61,40 @@ void main() {
             // Modificar datos de un alumno de la base de datos por su matricula
             // Escoge una matricula y a ese alumno escogido se le cambian todos los datos
             case 3:
+                try{
+                    Alumno.mostrarMatriculas();
+                }
+                catch(Exception e){
+                    throw new RuntimeException(e);
+                }
+
+                try{
+                    System.out.print("Ingrese la matrícula del alumno a modificar: ");
+                    String mat = teclado.next();
+
+                    System.out.print("Ingrese el nuevo nombre: ");
+                    String nom = teclado.next();
+
+                    System.out.print("Ingrese el nuevo apellido: ");
+                    String ape = teclado.next();
+
+                    System.out.print("Ingrese la nueva edad: ");
+                    int edad = teclado.nextInt();
+
+                    System.out.print("Ingrese el nuevo sexo (M/F): ");
+                    char sexo = teclado.next().charAt(0);
+                    teclado.nextLine();
+
+                    System.out.print("Ingrese el nuevo correo: ");
+                    String correo = teclado.next();
+
+                    Alumno.actualizarByMatricula(mat,nom,ape,edad,sexo,correo);
+                    System.out.println("Alumno actualizado correctamente");
+                }
+                catch(Exception e){
+                    System.out.println("Ingrese los datos correctamente" + e.getMessage());
+                }
+
 
             break;
 
