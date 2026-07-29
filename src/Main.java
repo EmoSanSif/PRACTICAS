@@ -42,7 +42,7 @@ void main() {
                     System.out.println("Alumno agregado correctamente");
                 }
                 catch(Exception e){
-                    System.out.println("Ingrese todo correctamente" + e.getMessage());
+                    System.out.println("Ingrese todo correctamente " + e.getMessage());
                 }
 
             break;
@@ -92,7 +92,7 @@ void main() {
                     System.out.println("Alumno actualizado correctamente");
                 }
                 catch(Exception e){
-                    System.out.println("Ingrese los datos correctamente" + e.getMessage());
+                    System.out.println("Ingrese los datos correctamente " + e.getMessage());
                 }
 
 
@@ -115,13 +115,19 @@ void main() {
                     System.out.println("Alumno eliminado correctamente");
                 }
                 catch(Exception e){
-                    System.out.println("Ingrese los datos correctamente" + e.getMessage());
+                    System.out.println("Ingrese los datos correctamente " + e.getMessage());
                 }
             break;
 
             // Mostrar cuantos alumnos que sean hombres y mujeres
             case 5:
-
+                try{
+                    Alumno.contarAlumnosPorSexo();
+                }
+                catch(Exception e){
+                    System.out.println("Error al buscar en la base de datos: " + e.getMessage());
+                }
+                
             break;
 
             // Salir

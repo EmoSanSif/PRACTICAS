@@ -248,5 +248,41 @@ public class Alumno {
         }
     }
 
+    //5. Mostrar cuantos hombres y mujeres hay en la base de datos
+
+    public static void contarAlumnosPorSexo() throws Exception {
+        String sql = "SELECT sexo, COUNT(*) AS total FROM Alumno GROUP BY sexo";
+
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement pstmt = con.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            int totalHombres = 0;
+            int totalMujeres = 0;
+
+            System.out.println("\n================ ALUMNOS POR SEXO ================");
+
+            while (rs.next()) {
+                String sexo = rs.getString("sexo");
+                int total = rs.getInt("total");
+
+                if (sexo != null) {
+                    // Limpiamos espacios en blanco con trim() y lo pasamos a mayúscula por seguridad
+                    char letraSexo = sexo.trim().toUpperCase().charAt(0);
+
+                    if (letraSexo == 'M') {
+                        totalHombres = total;
+                    } else if (letraSexo == 'F') {
+                        totalMujeres = total;
+                    }
+                }
+            }
+
+            // Imprimimos los resultados finales
+            System.out.println(" Hombres (M) : " + totalHombres);
+            System.out.println(" Mujeres (F) : " + totalMujeres);
+            System.out.println("=======================================================");
+        }
+    }
 
 }
