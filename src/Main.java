@@ -100,7 +100,23 @@ void main() {
 
             // Eliminar a un alumno de la base de datos
             case 4:
+                try{
+                    Alumno.mostrarMatriculas();
+                }
+                catch(Exception e){
+                    throw new RuntimeException(e);
+                }
 
+                try {
+                    System.out.print("Ingrese la matricula del alumno a eliminar: ");
+                    String matricula = teclado.next();
+
+                    Alumno.eliminarByMatricula(matricula);
+                    System.out.println("Alumno eliminado correctamente");
+                }
+                catch(Exception e){
+                    System.out.println("Ingrese los datos correctamente" + e.getMessage());
+                }
             break;
 
             // Mostrar cuantos alumnos que sean hombres y mujeres

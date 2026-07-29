@@ -236,5 +236,17 @@ public class Alumno {
 
     //4. Eliminar un alumno de la base de datos
 
+    public static int eliminarByMatricula(String matricula) throws Exception {
+        String sql = "DELETE FROM Alumno WHERE matricula = ?";
+
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, matricula);
+
+            return pstmt.executeUpdate();
+        }
+    }
+
 
 }
