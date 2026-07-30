@@ -1,6 +1,7 @@
 package Modelo;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 
 public class Paquete {
     private int id;
@@ -9,6 +10,7 @@ public class Paquete {
     private String nombre_destino;
     private String tipo_envio;
     private Connection con;
+
 
     /* CONSTRUCTORES */
 
@@ -72,5 +74,29 @@ public class Paquete {
 
     /* METODOS SQL */
 
+    //1. Crear paquete
 
+    public static int crearPaquete(String numero_paquete, int peso, String nombre_destino, String tipo_envio) throws Exception{
+        String sql = "INSERT into Paquete (numero_paquete, peso, nombre_destino, tipo) VALUES (?, ?, ?, ?)";
+
+        try (Connection con = Conexion.getConexion();
+        PreparedStatement pstmt = con.prepareStatement(sql))
+        {
+            pstmt.setString(1, numero_paquete);
+            pstmt.setInt(2, peso);
+            pstmt.setString(3, nombre_destino);
+            pstmt.setString(4, tipo_envio);
+
+            return pstmt.executeUpdate();
+        }
+
+    }
+
+    //2. Eliminar un paquete
+
+    //3. Mostrar paquetes por tipo de envio
+
+    //4. Actualizar un paquete por numero del paquete
+
+    //5. Contar cuantos paquetes hay por tipo de envio y el total
 }

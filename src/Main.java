@@ -1,14 +1,109 @@
 import Modelo.Conexion;
+import Modelo.Paquete;
 
 import java.sql.Connection;
 
 void main() {
+    Scanner teclado = new Scanner(System.in);
+    boolean continuar = true;
+    int opcion = 0;
+    int opc_tipo = 0;
 
-    try{
-       Connection con = Conexion.getConexion();
-       System.out.println("Conectado con exito");
-    }
-    catch (Exception e) {
-        System.out.println("Error al conectar con la base de datos " + e.getMessage());
-    }
+    System.out.println("Bienvenido a la paqueteria Coyote Theory!");
+    do{
+        try{
+            System.out.println("========== MENU ===========");
+            System.out.println("Escoga una opcion del mmenu");
+            System.out.println("1) Agregar un paquete\n2) Eliminar un paquete\n3) Mostrar paquetes por tipo de envio\n4) Actualizar un paquete\n5) Cantidad de paquetes en la paqueteria\n6) Salir");
+            opcion = teclado.nextInt();
+        }
+        catch(Exception e){
+            teclado.nextLine();
+            opcion = 0;
+            System.out.println("Ingrese un numero porfavor ");
+        }
+        switch(opcion){
+            // Agregar paquete
+            case 1:
+                boolean tipo_envio = true;
+
+                System.out.println("Ingrese el numero del paquete");
+                String num_paquete = teclado.next();
+                System.out.println("Ingrese el peso del paquete (kg)");
+                int peso = teclado.nextInt();
+                System.out.println("Ingrese el nombre de destino");
+                String destino = teclado.next();
+
+                String envio = "estandar";
+                while (tipo_envio){
+                    System.out.println("Seleccione el tipo de envio ");
+                    System.out.println("1) Envio estandar\n2) Envio express\n3) Envio internacional");
+
+                    try {
+                        opc_tipo = teclado.nextInt();
+                        if(opc_tipo == 1){
+                            envio = "estandar";
+                            tipo_envio = false;
+                        }
+                        else if(opc_tipo == 2){
+                            envio = "express";
+                            tipo_envio = false;
+                        }
+                        else if(opc_tipo == 3){
+                            envio = "internacional";
+                            tipo_envio = false;
+                        }
+                        else{
+                            System.out.println("Ingrese un numero valido (1,2,3)");
+                            tipo_envio = true;
+                        }
+                    }
+                    catch(Exception e){
+                        teclado.nextLine();
+                        System.out.println("Escoga una opcion del menu");
+                        tipo_envio = true;
+                    }
+                }
+
+                try {
+                    Paquete.crearPaquete(num_paquete, peso, destino, envio);
+                    System.out.println("Paquete agregado correctamente");
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());;
+                }
+
+            break;
+
+            // Eliminar paquete
+            case 2:
+
+            break;
+
+            // Mostrar paquetes
+            case 3:
+
+            break;
+
+            // Actualizar paqute
+            case 4:
+
+            break;
+
+            // Cantidad de paquetes
+            case 5:
+
+            break;
+
+            // Salir
+            case 6:
+                System.out.println("Saliendo... Gracias!");
+                continuar = false;
+            break;
+            default:
+                System.out.println("Opcion ingresada incorrectamente");
+            break;
+        }
+
+    } while (continuar);
+
 }
