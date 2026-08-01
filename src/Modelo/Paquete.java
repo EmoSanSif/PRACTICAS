@@ -135,5 +135,21 @@ public class Paquete {
 
     //4. Actualizar un paquete por numero del paquete
 
+        public static int actualizarPaquete(String numero_paquete, int nuevo_peso, String nuevo_nombre_destino, String nuevo_tipo_envio)  throws Exception{
+        String sql = "UPDATE Paquete SET peso = ?, nombre_destino = ?, tipo = ? WHERE numero_paquete = ?";
+
+        try (Connection con = Conexion.getConexion();
+        PreparedStatement pstmt = con.prepareStatement(sql);)
+        {
+            pstmt.setInt(1, nuevo_peso);
+            pstmt.setString(2, nuevo_nombre_destino);
+            pstmt.setString(3, nuevo_tipo_envio);
+            pstmt.setString(4, numero_paquete);
+
+            return pstmt.executeUpdate();
+        }
+
+        }
+
     //5. Contar cuantos paquetes hay por tipo de envio y el total
 }

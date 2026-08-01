@@ -107,7 +107,7 @@ void main() {
 
             // Mostrar paquetes
             case 3:
-                String tipo;
+                String tipo = "-";
                 int opc = 0;
                 try{
                     System.out.println("Escoga el tipo de envio de los paquetes que desea ver");
@@ -116,20 +116,18 @@ void main() {
                     switch(opc){
                         case 1:
                             tipo = "estandar";
-                            Paquete.mostrarPaquetes(tipo);
                         break;
                         case 2:
                             tipo = "express";
-                            Paquete.mostrarPaquetes(tipo);
                         break;
                         case 3:
                             tipo = "internacional";
-                            Paquete.mostrarPaquetes(tipo);
                         break;
                         default:
                             System.out.println("Opcion ingresada incorrectamente, Operacion cancelada");
                         break;
                     }
+                    Paquete.mostrarPaquetes(tipo);
                 }
                 catch(Exception e){
                     teclado.nextLine();
@@ -140,6 +138,39 @@ void main() {
 
             // Actualizar paqute
             case 4:
+
+                try{
+                    System.out.println("Ingrese el numero del paquete que desea modificar sus datos");
+                    String numero = teclado.next();
+                    System.out.println("Ingrese el nuevo peso (kg) del paquete");
+                    int peso_nuevo = teclado.nextInt();
+                    System.out.println("Ingrese el nuevo nombre del destino del paquete");
+                    String nuevo_destino = teclado.next();
+
+                    System.out.println("Escoga el nuevo tipo de envio del paquete");
+                    System.out.println("1) Estandar\n2) Express\n3) Internacional");
+                    int opcion_4 = teclado.nextInt();
+                    String nuevo_envio = "-";
+                    switch(opcion_4){
+                        case 1:
+                            nuevo_envio = "estandar";
+                        break;
+                        case 2:
+                            nuevo_envio = "express";
+                        break;
+                        case 3:
+                            nuevo_envio = "internacional";
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, Operacion cancelada");
+                        break;
+                    }
+                    Paquete.actualizarPaquete(numero, peso_nuevo, nuevo_destino, nuevo_envio);
+                    System.out.println("Paquete modificado correctamente");
+                }
+                catch(Exception e){
+                    System.out.println("Operacion cancelada ingrese los datos correctamente " + e.getMessage());
+                }
 
             break;
 
