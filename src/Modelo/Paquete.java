@@ -2,6 +2,7 @@ package Modelo;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class Paquete {
     private int id;
@@ -106,6 +107,31 @@ public class Paquete {
 
         }
     //3. Mostrar paquetes por tipo de envio
+
+        public static void mostrarPaquetes(String tipo_envio)  throws Exception{
+        String sql = "SELECT * FROM Paquete WHERE tipo = ?";
+
+        try (Connection con = Conexion.getConexion();
+        PreparedStatement pstmt = con.prepareStatement(sql);)
+            {
+                pstmt.setString(1, tipo_envio);
+                ResultSet rs = pstmt.executeQuery();
+
+                System.out.println("======= LISTA DE PAQUETES " + tipo_envio + " =======");
+
+                while (rs.next()) {
+                    int id = rs.getInt("id_paquete");
+                    String numero_paquete = rs.getString("numero_paquete");
+                    int peso = rs.getInt("peso");
+                    String nombre_destino = rs.getString("nombre_destino");
+
+                    System.out.printf("\"ID: %-4d | Numero Paquete: %-10s | Peso: %-4d | Nombre Destino: %-15s %n"
+                            , id, numero_paquete, peso, nombre_destino);
+
+                }
+                System.out.println("============================================");
+            }
+        }
 
     //4. Actualizar un paquete por numero del paquete
 

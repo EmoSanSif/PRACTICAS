@@ -69,6 +69,7 @@ void main() {
                     Paquete.crearPaquete(num_paquete, peso, destino, envio);
                     System.out.println("Paquete agregado correctamente");
                 } catch (Exception e) {
+                    teclado.nextLine();
                     System.out.println(e.getMessage());;
                 }
 
@@ -98,15 +99,42 @@ void main() {
                     }
                 }
                 catch(Exception e){
-                    System.out.println("Ingrese un numero valido (1,2,3) " + e.getMessage());
+                    teclado.nextLine();
+                    System.out.println("Ingrese un numero valido (1,2) " + e.getMessage());
                 }
-
-
 
             break;
 
             // Mostrar paquetes
             case 3:
+                String tipo;
+                int opc = 0;
+                try{
+                    System.out.println("Escoga el tipo de envio de los paquetes que desea ver");
+                    System.out.println("1) Estandar\n2) Express\n3) Internacional");
+                    opc = teclado.nextInt();
+                    switch(opc){
+                        case 1:
+                            tipo = "estandar";
+                            Paquete.mostrarPaquetes(tipo);
+                        break;
+                        case 2:
+                            tipo = "express";
+                            Paquete.mostrarPaquetes(tipo);
+                        break;
+                        case 3:
+                            tipo = "internacional";
+                            Paquete.mostrarPaquetes(tipo);
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, Operacion cancelada");
+                        break;
+                    }
+                }
+                catch(Exception e){
+                    teclado.nextLine();
+                    System.out.println("Ingrese un numero valido (1,2,3) " + e.getMessage());
+                }
 
             break;
 
