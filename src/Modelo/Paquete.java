@@ -94,6 +94,17 @@ public class Paquete {
 
     //2. Eliminar un paquete
 
+        public static int eliminarPaquete(String numero_paquete) throws Exception{
+        String sql = "DELETE from Paquete where numero_paquete = ?";
+        try (Connection con = Conexion.getConexion();
+        PreparedStatement pstmt = con.prepareStatement(sql);)
+        {
+         pstmt.setString(1, numero_paquete);
+
+         return pstmt.executeUpdate();
+        }
+
+        }
     //3. Mostrar paquetes por tipo de envio
 
     //4. Actualizar un paquete por numero del paquete

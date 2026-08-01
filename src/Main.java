@@ -76,6 +76,32 @@ void main() {
 
             // Eliminar paquete
             case 2:
+                System.out.println("Ingrese el numero del paquete");
+                String num = teclado.next();
+
+                try{
+                    System.out.println("Seguro que quiere eliminar el paquete: " + num + "?");
+                    System.out.println("1) Si\n2) No\n");
+                    int confirmacion = teclado.nextInt();
+
+                    switch(confirmacion){
+                        case 1:
+                            Paquete.eliminarPaquete(num);
+                            System.out.println("Paquete eliminado con exito");
+                        break;
+                        case 2:
+                            System.out.println("Operacion cancelada");
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, Operacion cancelada");
+                        break;
+                    }
+                }
+                catch(Exception e){
+                    System.out.println("Ingrese un numero valido (1,2,3) " + e.getMessage());
+                }
+
+
 
             break;
 
