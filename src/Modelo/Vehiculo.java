@@ -100,6 +100,18 @@ public class Vehiculo {
     }
     //2. Eliminar vehiculos por la placa
 
+    public static int eliminarVehiculo(String placa) throws Exception {
+        String sql = "DELETE FROM Vehciulo WHERE placa = ?";
+
+        try(Connection conexion = Conexion.getConexion();
+        PreparedStatement pstmt = conexion.prepareStatement(sql))
+        {
+           pstmt.setString(1, placa);
+
+           return pstmt.executeUpdate();
+        }
+    }
+
     //3. Mostrar los vehiculos en el estacionamiento
 
     //4. Actualizar vehiculos por la placa

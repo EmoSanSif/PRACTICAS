@@ -66,6 +66,32 @@ void main() {
             break;
             // eliminar vehiculo de la bd
             case 2:
+                int opc_confirmar = 0;
+                try{
+                    System.out.println("Ingrese la placa del vehiculo que desea eliminar del estacionamiento");
+                    String placa = teclado.next();
+
+                    System.out.println("Seguro que deseas eliminar el vehiculo con la placa: " + placa + "?");
+                    System.out.println("1) Si\n2) No");
+                    opc_confirmar = teclado.nextInt();
+                    switch (opc_confirmar){
+                        case 1:
+                            Vehiculo.eliminarVehiculo(placa);
+                            System.out.println("Vehiculo eliminado exitosamente");
+                        break;
+                        case 2:
+                            System.out.println("Operacion cancelada");
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, operacion cancelada");
+                        break;
+                    }
+                }
+                catch (Exception e){
+                    teclado.nextLine();
+                    System.out.println("Opcion ingresada incorrectamente, operacion cancelada " + e.getMessage());
+                }
+
 
             break;
             // mostrar vehiculos en la bd
