@@ -1,6 +1,7 @@
 package Modelo;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 
 public class Vehiculo {
     private int id;
@@ -82,6 +83,21 @@ public class Vehiculo {
 
     //1. Insertar vehiculos al estacionamiento
 
+    public static int agregarVehiculo(int horas, String placa, String marca, String modelo, String tipo) throws Exception {
+        String sql = "INSERT INTO Vehciulo (horas, placa, marca, modelo, tipo) VALUES (?, ?, ?, ?, ?)";
+
+        try(Connection conexion = Conexion.getConexion();
+        PreparedStatement pstmt = conexion.prepareStatement(sql))
+        {
+            pstmt.setInt(1, horas);
+            pstmt.setString(2, placa);
+            pstmt.setString(3, marca);
+            pstmt.setString(4, modelo);
+            pstmt.setString(5, tipo);
+
+            return pstmt.executeUpdate();
+        }
+    }
     //2. Eliminar vehiculos por la placa
 
     //3. Mostrar los vehiculos en el estacionamiento

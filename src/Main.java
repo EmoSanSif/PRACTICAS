@@ -1,4 +1,5 @@
 import Modelo.Conexion;
+import Modelo.Vehiculo;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -7,6 +8,7 @@ void main() {
     Scanner teclado = new Scanner(System.in);
     boolean continuar  = true;
     int opcion = 0;
+    int opc_v = 0;
 
     System.out.println("Bievenido al sistema de estacionamiento BD");
     while (continuar) {
@@ -24,7 +26,43 @@ void main() {
         switch (opcion) {
             // agregar vehiculo a la bd
             case 1:
+                try{
+                    System.out.println("Ingrese la cantidad de horas que lleva el vehiculo estacionado");
+                    int hor = teclado.nextInt();
+                    System.out.println("Ingrese la placa del vehiculo");
+                    String placa = teclado.next();
 
+                    String tipo = "-";
+                    System.out.println("Escoga una opcion acorde al tipo de su vehiculo");
+                    System.out.println("1) Carro\n2) Moto\n3) Camion");
+                    opc_v = teclado.nextInt();
+                    switch (opc_v){
+                        case 1:
+                            tipo = "carro";
+                        break;
+                        case 2:
+                            tipo = "moto";
+                        break;
+                        case 3:
+                            tipo = "camion";
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, operacion cancelada");
+                        break;
+                    }
+
+                    System.out.println("Ingrese la marca del vehiculo");
+                    String marca = teclado.next();
+                    System.out.println("Ingrese el modelo del vehiculo");
+                    String modelo = teclado.next();
+
+                    Vehiculo.agregarVehiculo(hor, placa, marca, modelo, tipo);
+                    System.out.println("Vehiculo agregado exitosamente");
+                }
+                catch (Exception e){
+                    teclado.nextLine();
+                    System.out.println("Error al ingresar los datos, operacion cancelada " + e.getMessage());
+                }
             break;
             // eliminar vehiculo de la bd
             case 2:
