@@ -148,8 +148,42 @@ public class Paquete {
 
             return pstmt.executeUpdate();
         }
-
         }
 
     //5. Contar cuantos paquetes hay por tipo de envio y el total
+
+        public static void contarPaquetes()  throws Exception{
+        String sql = "SELECT tipo, COUNT(*) AS total FROM Paquete GROUP BY tipo";
+
+        try (Connection con = Conexion.getConexion();
+        PreparedStatement pstmt = con.prepareStatement(sql);
+        ResultSet rs = pstmt.executeQuery();)
+        {
+            int total_estandar = 0;
+            int total_express = 0;
+            int total_internacional = 0;
+
+            System.out.println("======= CANTIDAD DE PAQUETES =======");
+
+            while (rs.next()) {
+                String tipo = rs.getString("tipo");
+                int total = rs.getInt("total");
+
+                if(tipo.equals("estandar")){
+                    total_estandar = total;
+                }
+                if(tipo.equals("express")){
+                    total_express = total;
+                }
+                if(tipo.equals("internacional")){
+                    total_internacional = total;
+                }
+                }
+            System.out.println("Total de paquetes estandar: " + total_estandar);
+            System.out.println("Total de paquetes express: " + total_express);
+            System.out.println("Total de paquetes internacional: " + total_internacional);
+            System.out.println("Total de paquetes en la paqueteria: " + (total_estandar + total_express + total_internacional));
+            }
+        }
 }
+

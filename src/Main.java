@@ -176,7 +176,13 @@ void main() {
 
             // Cantidad de paquetes
             case 5:
-
+                try{
+                    Paquete.contarPaquetes();
+                }
+                catch(Exception e){
+                    teclado.nextLine();
+                    System.out.println("Error al contar en la BD " + e.getMessage());
+                }
             break;
 
             // Salir
