@@ -96,8 +96,12 @@ void main() {
             break;
             // mostrar vehiculos en la bd
             case 3:
-
-            break;
+                try {
+                    Vehiculo.mostrarVehiculos();
+                } catch (Exception e) {
+                    System.out.println( e.getMessage());
+                }
+                break;
             // Modificar un vehiculo en la bd
             case 4:
 

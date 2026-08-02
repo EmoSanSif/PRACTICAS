@@ -2,6 +2,7 @@ package Modelo;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class Vehiculo {
     private int id;
@@ -113,6 +114,30 @@ public class Vehiculo {
     }
 
     //3. Mostrar los vehiculos en el estacionamiento
+
+    public static void mostrarVehiculos() throws Exception {
+        String sql = "SELECT * FROM Vehciulo";
+
+        try(Connection conexion = Conexion.getConexion();
+            PreparedStatement pstmt = conexion.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery();)
+        {
+            System.out.println("======= VEHICULOS EN EL ESTACIONAMIENTO =======");
+            while(rs.next())
+            {
+                int id = rs.getInt("id_vehiculo");
+                int horas = rs.getInt("horas");
+                String placa = rs.getString("placa");
+                String marca = rs.getString("marca");
+                String modelo = rs.getString("modelo");
+                String tipo = rs.getString("tipo");
+
+                System.out.printf("ID: %-4d | Horas: %-4d | Placa: %-10s | Marca: %-15s | Modelo: %-15s | Tipoo: %s%n",
+                        id, horas, placa, marca, modelo, tipo);
+            }
+            System.out.println("=============================================");
+        }
+    }
 
     //4. Actualizar vehiculos por la placa
 
