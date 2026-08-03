@@ -169,13 +169,15 @@ public class Paquete {
                 String tipo = rs.getString("tipo");
                 int total = rs.getInt("total");
 
-                if(tipo.equals("estandar")){
+                String tipo_env = tipo.trim().toLowerCase();
+
+                if(tipo_env.equals("estandar")){
                     total_estandar = total;
                 }
-                if(tipo.equals("express")){
+                if(tipo_env.equals("express")){
                     total_express = total;
                 }
-                if(tipo.equals("internacional")){
+                if(tipo_env.equals("internacional")){
                     total_internacional = total;
                 }
                 }
