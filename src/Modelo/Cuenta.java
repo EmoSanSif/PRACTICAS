@@ -97,10 +97,10 @@ public class Cuenta {
         String sql  = "SELECT * FROM cuenta WHERE tipo_plan = ?";
 
         try (Connection conexion = Conexion.getConexion();
-        PreparedStatement pstmt = conexion.prepareStatement(sql);
-        ResultSet rs = pstmt.executeQuery())
+        PreparedStatement pstmt = conexion.prepareStatement(sql);)
         {
             pstmt.setString(1,tipo);
+            ResultSet rs = pstmt.executeQuery();
 
             System.out.println("======= MENU DE CUENTAS CON EL PLAN " + tipo + " =======");
             while (rs.next()) {
