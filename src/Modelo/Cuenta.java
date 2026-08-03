@@ -113,8 +113,20 @@ public class Cuenta {
         }
     }
 
-
     //4. Cambiar de plan en una cuenta
+
+    public static int modificarCuenta(String nombre, String n_plan) throws Exception {
+        String sql = "UPDATE Cuenta SET tipo_plan = ? WHERE nombre = ?";
+
+        try (Connection conexion = Conexion.getConexion();
+        PreparedStatement pstmt = conexion.prepareStatement(sql);)
+        {
+            pstmt.setString(1, n_plan);
+            pstmt.setString(2, nombre);
+
+            return pstmt.executeUpdate();
+        }
+    }
 
     //5. Contar cuantas cuentas son de que tipo
 }

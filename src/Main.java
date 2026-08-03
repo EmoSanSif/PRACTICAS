@@ -10,6 +10,7 @@ void main() {
     int opc_p = 0;
     int opc_confirmar = 0;
     int opc_mostrar = 0;
+    int opc_cambiar = 0;
 
     System.out.println("Bienvenido al servicio de Streaming SALAS");
     do{
@@ -108,12 +109,41 @@ void main() {
                     }
                 }
                 catch(Exception e){
-                    System.out.println("Hubo un error al mostrar las cuentas,  intentelo de nuevo " + e.getMessage());
+                    teclado.nextLine();
+                    opc_mostrar = 0;
+                    System.out.println("Hubo un error al mostrar las cuentas, intentelo de nuevo " + e.getMessage());
                 }
             break;
             //Modificar el plan de una cuenta
             case 4:
-
+                try{
+                    System.out.println("Ingrese el nombre de la cuenta que desea cambiar de plan");
+                    String nomb = teclado.next();
+                    System.out.println("Escoga el nuevo plan de la cuenta: " + nomb);
+                    System.out.println("1) Graits\n2) Estandar\n3) Premiun");
+                    String n_plan = "-";
+                    opc_cambiar = teclado.nextInt();
+                    switch(opc_cambiar){
+                        case 1:
+                            n_plan = "gratis";
+                        break;
+                        case 2:
+                            n_plan = "estandar";
+                        break;
+                        case 3:
+                            n_plan = "premiun";
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, operacion cancelada");
+                        break;
+                    }
+                    Cuenta.modificarCuenta(nomb, n_plan);
+                    System.out.println("Cuenta modificada exitosamente");
+                }
+                catch(Exception e){
+                    teclado.nextLine();
+                    System.out.println("Hubo un error al cambiar de plan, intentelo de nuevo " + e.getMessage());
+                }
             break;
             //Cantidad de cuentas en cada tipo de plan
             case 5:
