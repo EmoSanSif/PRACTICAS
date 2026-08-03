@@ -94,7 +94,7 @@ public class Cuenta {
     //3. Mostrar las cuentas por tipo de plan
 
     public static void mostrarCuentasPorPlan(String tipo) throws Exception {
-        String sql  = "SELECT * FROM cuenta WHERE tipo_plan = ?";
+        String sql  = "SELECT * FROM Cuenta WHERE tipo_plan = ?";
 
         try (Connection conexion = Conexion.getConexion();
         PreparedStatement pstmt = conexion.prepareStatement(sql);)
@@ -131,4 +131,40 @@ public class Cuenta {
     }
 
     //5. Contar cuantas cuentas son de que tipo
+
+    public static void contarCuentas() throws Exception {
+        String sql = "SELECT tipo_plan ,COUNT(*) AS total FROM Cuenta GROUP BY tipo_plan";
+
+        try(Connection con = Conexion.getConexion();
+        PreparedStatement pstmt = con.prepareStatement(sql);
+        ResultSet rs = pstmt.executeQuery();)
+        {
+            int total_Gratis = 0;
+            int total_Estandar = 0;
+            int total_Premiun = 0;
+
+            System.out.println("======= CANTIDAD DE CUENTAS =======");
+            while (rs.next()) {
+                String plan = rs.getString("tipo_plan");
+                int total = rs.getInt("total");
+
+                String tipo_plan = plan.trim().toLowerCase();
+
+                if(tipo_plan.equals("gratis")){
+                    total_Gratis = total;
+                }
+                if(tipo_plan.equals("estandar")){
+                    total_Estandar = total;
+                }
+                if(tipo_plan.equals("premiun")){
+                    total_Premiun = total;
+                }
+            }
+            System.out.println("Cuentas Gratis: " + total_Gratis);
+            System.out.println("Cuentas Estandar: " + total_Estandar);
+            System.out.println("Cuentas Premiun: " + total_Premiun);
+            System.out.println("Cuentas totales en el servicio: " + (total_Estandar + total_Premiun + total_Gratis));
+            System.out.println("==================================");
+        }
+    }
 }

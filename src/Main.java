@@ -147,7 +147,12 @@ void main() {
             break;
             //Cantidad de cuentas en cada tipo de plan
             case 5:
-
+                try{
+                    Cuenta.contarCuentas();
+                }
+                catch(Exception e){
+                    System.out.println("Hubo un error al mostrar la cantidad de cuentas, intentelo de nuevo " + e.getMessage());
+                }
             break;
             //Salir
             case 6:
