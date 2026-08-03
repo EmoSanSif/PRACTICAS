@@ -8,6 +8,8 @@ void main() {
     boolean continuar = true;
     int opcion = 0;
     int opc_p = 0;
+    int opc_confirmar = 0;
+    int opc_mostrar = 0;
 
     System.out.println("Bienvenido al servicio de Streaming SALAS");
     do{
@@ -59,11 +61,55 @@ void main() {
             break;
             //Eliminar una cuenta
             case 2:
-
+                try{
+                    System.out.println("Ingrese el nombre de la cuenta que desea eliminar");
+                    String nom = teclado.next();
+                    System.out.println("Seguro que desea eliminar la cuenta: " + nom);
+                    System.out.println("1) Si\n2) No");
+                    opc_confirmar = teclado.nextInt();
+                    switch(opc_confirmar){
+                        case 1:
+                            Cuenta.eliminarCuenta(nom);
+                            System.out.println("Cuenta eliminada exitosamente");
+                        break;
+                        case 2:
+                            System.out.println("Operacion cancelada");
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, operacion cancelada");
+                        break;
+                    }
+                }
+                catch(Exception e){
+                    teclado.nextLine();
+                    opc_confirmar = 0;
+                    System.out.println("Hubo un error al eliminar la cuenta, intentelo de nuevo " + e.getMessage());
+                }
             break;
-            //Mostrar cuentas
+            //Mostrar cuentas por tipo de plan
             case 3:
-
+                try{
+                    System.out.println("Escoga el plan de las cuentas que desea ver");
+                    System.out.println("1) Graits\n2) Estandar\n3) Premiun");
+                    opc_mostrar = teclado.nextInt();
+                    switch(opc_mostrar){
+                        case 1:
+                            Cuenta.mostrarCuentasPorPlan("gratis");
+                        break;
+                        case 2:
+                            Cuenta.mostrarCuentasPorPlan("estandar");
+                        break;
+                        case 3:
+                            Cuenta.mostrarCuentasPorPlan("premiun");
+                        break;
+                        default:
+                            System.out.println("Opcion ingresada incorrectamente, operacion cancelada");
+                        break;
+                    }
+                }
+                catch(Exception e){
+                    System.out.println("Hubo un error al mostrar las cuentas,  intentelo de nuevo " + e.getMessage());
+                }
             break;
             //Modificar el plan de una cuenta
             case 4:

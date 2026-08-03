@@ -2,6 +2,7 @@ package Modelo;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class Cuenta {
     private int id;
@@ -79,7 +80,39 @@ public class Cuenta {
 
     //2. Eliminar una cuenta
 
+    public static int eliminarCuenta(String nombre) throws Exception {
+        String sql = "DELETE FROM Cuenta WHERE nombre = ?";
+
+        try (Connection conexion = Conexion.getConexion();
+        PreparedStatement pstmt = conexion.prepareStatement(sql);)
+        {
+            pstmt.setString(1, nombre);
+
+            return pstmt.executeUpdate();
+        }
+    }
     //3. Mostrar las cuentas por tipo de plan
+
+    public static void mostrarCuentasPorPlan(String tipo) throws Exception {
+        String sql  = "SELECT * FROM cuenta WHERE tipo_plan = ?";
+
+        try (Connection conexion = Conexion.getConexion();
+        PreparedStatement pstmt = conexion.prepareStatement(sql);
+        ResultSet rs = pstmt.executeQuery(sql))
+        {
+            System.out.println("======= MENU DE CUENTAS CON EL PLAN " + tipo + " =======");
+            while (rs.next()) {
+                int id = rs.getInt("id_cuenta");
+                String nombre = rs.getString("nombre");
+                String usuario = rs.getString("usuario");
+
+                System.out.printf("ID: %-4d | Nombre: %-10s | Usuario: %s%n",
+                        id, nombre, usuario);
+            }
+            System.out.println("=====================================");
+        }
+    }
+
 
     //4. Cambiar de plan en una cuenta
 
