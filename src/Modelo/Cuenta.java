@@ -98,8 +98,10 @@ public class Cuenta {
 
         try (Connection conexion = Conexion.getConexion();
         PreparedStatement pstmt = conexion.prepareStatement(sql);
-        ResultSet rs = pstmt.executeQuery(sql))
+        ResultSet rs = pstmt.executeQuery())
         {
+            pstmt.setString(1,tipo);
+
             System.out.println("======= MENU DE CUENTAS CON EL PLAN " + tipo + " =======");
             while (rs.next()) {
                 int id = rs.getInt("id_cuenta");
